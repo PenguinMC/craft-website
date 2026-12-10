@@ -172,6 +172,16 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--beacon); }
 .table-striped > tbody > tr:nth-of-type(odd) { background-color: var(--runway) !important; }
 .table-striped > tbody > tr:nth-of-type(even) { background-color: var(--approach) !important; }
 #grand_total td, #grand_total th { color: #fff; font-weight: 600; font-size: 17px; }
+/* Label cells in the order summary (Booking Date, Subtotal, Order Total).
+   Bootstrap paints these light gray, which hid the white text. */
+.table > tbody > tr > td.active, .table > tbody > tr > th.active,
+.table > thead > tr > td.active, .table > thead > tr > th.active,
+.table > tfoot > tr > td.active, .table > tfoot > tr > th.active,
+.table > tbody > tr.active > td, .table > tbody > tr.active > th {
+  background-color: var(--runway) !important;
+  color: #fff !important;
+}
+.text-muted { color: var(--slate-500) !important; }
 
 /* ---------- Alerts ---------- */
 .alert { border-radius: 6px; }
