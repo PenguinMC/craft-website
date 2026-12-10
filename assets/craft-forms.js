@@ -2,7 +2,7 @@
    Posts to HubSpot Forms Submissions API. 10s timeout. Click-to-retry. */
 (function () {
   var ENDPOINT_BASE = 'https://api.hsforms.com/submissions/v3/integration/submit/';
-  var TIMEOUT_MS = 10000;
+  var TIMEOUT_MS = 15000;
   var DEBUG = true;
   function log(){ if(DEBUG && window.console) console.log.apply(console, ['[craft-forms]'].concat([].slice.call(arguments))); }
 
@@ -160,56 +160,76 @@
       })(fi, f)));
     }
 
-    // Also fire our own lead-handler in parallel (Resend emails). Don't await
-    // success — best-effort, we still treat HubSpot's response as authoritative.
-    try {
-      Promise.all(filePromises).then(function (uploadedFiles) {
-        var leadPayload = { formId: formId };
-        fields.forEach(function (f) { leadPayload[f.name] = f.value; });
-        if (uploadedFiles && uploadedFiles.length) {
-          leadPayload.files = uploadedFiles;
-        }
-        fetch('/api/lead-handler', {
-          method: 'POST',
-          mode: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(leadPayload)
-        }).then(function (r) { log('lead-handler', r.status); })
-          .catch(function (err) { log('lead-handler error', err && err.message); });
-      }).catch(function (err) { log('file read failed:', err && err.message); });
-    } catch (e) { log('lead-handler kickoff threw:', e.message); }
+    // reCAPTCHA v3 check (see /assets/craft-captcha.js). Resolves true when the
+    // check is off, unavailable, or the visitor looks human. On a bot verdict
+    // we show the normal success card and send nothing, same as the honeypot.
+    var captcha = (typeof window.craftCaptcha === 'function')
+      ? window.craftCaptcha('lead_form') : Promise.resolve(true);
+    captcha.then(function (human) {
+      if (didFinish) return;
+      if (!human) {
+        log('captcha flagged this submission, dropping');
+        clearTimeout(killer);
+        didFinish = true;
+        form.style.display = 'none';
+        wrap.insertAdjacentHTML('beforeend', '<div class="craft-form-success"><div class="craft-form-success-h">Message Sent</div><div class="craft-form-success-p">' + successMsg + '</div></div>');
+        return;
+      }
+      send();
+    });
 
-    try {
-      fetch(ENDPOINT_BASE + portal + '/' + formId, {
-        method: 'POST',
-        mode: 'cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fields: fields,
-          context: { pageUri: location.href, pageName: document.title }
-        })
-      }).then(function (r) {
-        if (didFinish) return;
-        log('response status', r.status);
+    function send() {
+      // Also fire our own lead-handler in parallel (Resend emails). Don't await
+      // success — best-effort, we still treat HubSpot's response as authoritative.
+      try {
+        Promise.all(filePromises).then(function (uploadedFiles) {
+          var leadPayload = { formId: formId };
+          fields.forEach(function (f) { leadPayload[f.name] = f.value; });
+          if (uploadedFiles && uploadedFiles.length) {
+            leadPayload.files = uploadedFiles;
+          }
+          fetch('/api/lead-handler', {
+            method: 'POST',
+            mode: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(leadPayload)
+          }).then(function (r) { log('lead-handler', r.status); })
+            .catch(function (err) { log('lead-handler error', err && err.message); });
+        }).catch(function (err) { log('file read failed:', err && err.message); });
+      } catch (e) { log('lead-handler kickoff threw:', e.message); }
+
+      try {
+        fetch(ENDPOINT_BASE + portal + '/' + formId, {
+          method: 'POST',
+          mode: 'cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: fields,
+            context: { pageUri: location.href, pageName: document.title }
+          })
+        }).then(function (r) {
+          if (didFinish) return;
+          log('response status', r.status);
+          clearTimeout(killer);
+          didFinish = true;
+          if (r.ok) { showSuccess(); return; }
+          return r.json().then(function (j) {
+            var msg = (j && j.message) ? j.message : "Couldn't send (HTTP " + r.status + "). Try again.";
+            showError(msg);
+          }).catch(function () { showError("HTTP " + r.status); });
+        }).catch(function (err) {
+          if (didFinish) return;
+          log('fetch threw:', err && err.message);
+          clearTimeout(killer);
+          didFinish = true;
+          showError("Network blocked — please call 843.800.6498 or email craft@flycraftchs.com");
+        });
+      } catch (e) {
+        log('synchronous throw:', e.message);
         clearTimeout(killer);
         didFinish = true;
-        if (r.ok) { showSuccess(); return; }
-        return r.json().then(function (j) {
-          var msg = (j && j.message) ? j.message : "Couldn't send (HTTP " + r.status + "). Try again.";
-          showError(msg);
-        }).catch(function () { showError("HTTP " + r.status); });
-      }).catch(function (err) {
-        if (didFinish) return;
-        log('fetch threw:', err && err.message);
-        clearTimeout(killer);
-        didFinish = true;
-        showError("Network blocked — please call 843.800.6498 or email craft@flycraftchs.com");
-      });
-    } catch (e) {
-      log('synchronous throw:', e.message);
-      clearTimeout(killer);
-      didFinish = true;
-      showError("Something blocked the request. Please call 843.800.6498.");
+        showError("Something blocked the request. Please call 843.800.6498.");
+      }
     }
   }
 

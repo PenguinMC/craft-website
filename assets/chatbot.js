@@ -273,11 +273,14 @@
       ],
       context: { pageUri: location.href, pageName: document.title }
     };
-    fetch('https://api.hsforms.com/submissions/v3/integration/submit/50822208/a22614d5-4579-4ad1-95d1-d497805dae61', {
+    // reCAPTCHA v3: only send the contact to HubSpot if the visitor looks human.
+    const captcha = (typeof window.craftCaptcha === 'function')
+      ? window.craftCaptcha('chatbot') : Promise.resolve(true);
+    captcha.then(human => human ? fetch('https://api.hsforms.com/submissions/v3/integration/submit/50822208/a22614d5-4579-4ad1-95d1-d497805dae61', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
-    }).catch(() => {}).finally(() => {
+    }) : null).catch(() => {}).finally(() => {
       localStorage.setItem('craft_chat_unlocked', '1');
       localStorage.setItem('craft_chat_name', gFn.value.trim());
       gate.classList.add('cb-gate-hidden');

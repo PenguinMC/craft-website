@@ -818,11 +818,15 @@ form?.addEventListener('submit', e => {
     fields: fields,
     context: { pageUri: location.href, pageName: document.title }
   };
-  fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + portal + '/' + formId, {
+  // reCAPTCHA v3: only send the lead to HubSpot if the visitor looks human.
+  // The calculator unlocks either way.
+  const captcha = (typeof window.craftCaptcha === 'function')
+    ? window.craftCaptcha('cost_calculator') : Promise.resolve(true);
+  captcha.then(human => human ? fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + portal + '/' + formId, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
-  })
+  }) : null)
     .catch(() => {})
     .finally(() => {
       localStorage.setItem('craft_calc_unlocked', '1');
@@ -832,7 +836,8 @@ form?.addEventListener('submit', e => {
 });
 </script>
 
-<script src="/assets/chatbot.js" defer></script>
+<script src="/assets/chatbot.js?v=2" defer></script>
+<script src="/assets/craft-captcha.js?v=1" defer></script>
 
 
 <script>
@@ -865,4 +870,19 @@ function recalcCcPay() {
   $cp('cc-pay-year-name').textContent = 'YEAR ' + year + (year === 12 ? '+' : '');
   $cp('cc-pay-year-display').textContent = 'Year ' + year + (year === 12 ? '+' : '');
   $cp('cc-pay-detail').textContent = t.note(hr);
-  $cp('cc-pay-min-day').textConte
+  $cp('cc-pay-min-day').textContent = t.minDay;
+  updateCcPayPct();
+}
+document.querySelectorAll('.cc-pay-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.cc-pay-tab').forEach(x => x.classList.toggle('active', x === tab));
+    ccCurrentTier = tab.dataset.tier;
+    recalcCcPay();
+  });
+});
+$cp('cc-pay-year')?.addEventListener('input', recalcCcPay);
+if ($cp('cc-pay-year')) recalcCcPay();
+</script>
+<script src="/assets/price-sync.js" defer></script>
+</body>
+</html>
