@@ -13,7 +13,7 @@
    resolves true (looks human, or check unavailable) or false (looks like a
    bot). It never rejects and never blocks a real lead on an outage. */
 (function () {
-  var SITE_KEY = '';            // <- paste the reCAPTCHA v3 site key here
+  var SITE_KEY = '6LcKi0QuAAAAANG49vrtDpjKcctCOOdK_7ujEj2F'; // reCAPTCHA v3 site key (public)
   var VERIFY_URL = '/api/recaptcha-verify';
   var TIMEOUT_MS = 6000;
 
