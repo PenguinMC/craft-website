@@ -1,0 +1,275 @@
+/* ==========================================================
+   CRAFT Flight Training - Flight Circle shop / checkout theme
+   Paste this file's public URL into "Custom Stylesheet URL".
+   Colors and fonts match flycraftchs.com.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;600&display=swap");
+
+:root {
+  --beacon: #E63027;       /* CRAFT red */
+  --beacon-dark: #B81E16;
+  --ink: #0A0D12;          /* page background */
+  --approach: #14181F;     /* inputs */
+  --runway: #1C2129;       /* cards */
+  --slate-300: #C9CDD4;
+  --slate-500: #6E7480;
+  --line: rgba(255, 255, 255, 0.14);
+  --display: "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Page ---------- */
+html, body {
+  background: var(--ink) !important;
+  color: #fff !important;
+  font-family: var(--body) !important;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body > .container:first-of-type { padding-top: 32px; padding-bottom: 32px; }
+p, li, td, th, label { color: var(--slate-300); }
+strong, b { color: #fff; }
+a { color: var(--beacon); }
+a:hover, a:focus { color: #fff; text-decoration: none; }
+hr { border-top-color: var(--line) !important; }
+.muted { color: var(--slate-500) !important; }
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4,
+.item-title, .page-header, .page-heading, .panel-title {
+  font-family: var(--display) !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: #fff !important;
+}
+h2, .item-title { font-size: 44px; }
+h3 { font-size: 28px; }
+h4 { font-size: 22px; }
+.page-header {
+  margin: 32px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--beacon) !important;
+}
+h2.page-header { margin-top: 0; }
+/* "From $ 350" under the product title */
+#step1 > h4:not(.page-header) { color: var(--beacon) !important; font-size: 26px; }
+
+/* ---------- Product cards (shop listing) ---------- */
+.item-content {
+  background: var(--runway) !important;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--beacon);
+  border-radius: 6px !important;
+  padding: 8px 28px 28px !important;
+}
+.item-cost p {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--beacon) !important;
+  margin: 0 0 14px;
+}
+.item-img-primary img, .item-img-primary-single img,
+.item-img-secondary img, .item-img-secondary-single img { border-radius: 6px; }
+.item-button-book { margin-top: 18px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: var(--display) !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 24px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  text-shadow: none !important;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.btn-lg { padding: 16px 28px !important; font-size: 18px !important; }
+.btn-primary, .btn-success {
+  background: var(--beacon) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 24px rgba(230, 48, 39, 0.35) !important;
+}
+.btn-primary:hover, .btn-primary:focus,
+.btn-success:hover, .btn-success:focus {
+  background: var(--beacon-dark) !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+/* "Go Back" and "Print Confirmation": quiet outline buttons */
+.btn-danger, .btn-default {
+  background: transparent !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35) !important;
+}
+.btn-danger:hover, .btn-danger:focus,
+.btn-default:hover, .btn-default:focus {
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 0 0 1.5px #fff !important;
+}
+.btn:focus-visible { outline: 2px solid #fff !important; outline-offset: 2px; }
+
+/* ---------- Forms ---------- */
+.control-label {
+  font-weight: 600;
+  font-size: 13px !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--slate-300) !important;
+}
+.form-control {
+  height: 44px;
+  background-color: var(--approach) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font-family: var(--body);
+  font-size: 15px;
+}
+textarea.form-control { height: auto; min-height: 96px; }
+.form-control:focus {
+  border-color: var(--beacon) !important;
+  box-shadow: 0 0 0 3px rgba(230, 48, 39, 0.25) !important;
+}
+.form-control::placeholder { color: rgba(255, 255, 255, 0.32); }
+select.form-control option { background: var(--approach); color: #fff; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--beacon); }
+.checkbox label { color: #fff; }
+.required { color: var(--beacon) !important; }
+
+/* Stop browser autofill from painting inputs white */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--approach) inset !important;
+  caret-color: #fff;
+}
+
+/* Card and Apple Pay logos need a light tile to stay readable */
+#hasApplePayCapability .col-sm-8 > div {
+  background: #fff;
+  border-color: #fff !important;
+}
+
+/* ---------- Tables (passengers, totals, order summary) ---------- */
+.table { color: var(--slate-300); background: transparent; }
+.table > thead > tr > th, .table > tbody > tr > th,
+.table > thead > tr > td, .table > tbody > tr > td,
+.table > tfoot > tr > th, .table > tfoot > tr > td,
+.table-bordered {
+  border-color: var(--line) !important;
+}
+.table th { color: #fff; }
+.table-striped > tbody > tr:nth-of-type(odd) { background-color: var(--runway) !important; }
+.table-striped > tbody > tr:nth-of-type(even) { background-color: var(--approach) !important; }
+#grand_total td, #grand_total th { color: #fff; font-weight: 600; font-size: 17px; }
+
+/* ---------- Alerts ---------- */
+.alert { border-radius: 6px; }
+.alert-info {
+  background: var(--runway) !important;
+  border-color: var(--line) !important;
+  color: var(--slate-300) !important;
+}
+.alert-danger {
+  background: rgba(230, 48, 39, 0.12) !important;
+  border-color: var(--beacon) !important;
+  color: #fff !important;
+}
+.alert-danger p { color: #fff; }
+.alert .close { color: #fff; opacity: 0.7; text-shadow: none; }
+
+/* ---------- Calendar ---------- */
+.ui-widget { font-family: var(--body) !important; }
+.ui-widget-content {
+  background: var(--runway) !important;
+  border-color: var(--line) !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+}
+.ui-widget-header {
+  background: var(--approach) !important;
+  border-color: var(--line) !important;
+  color: #fff !important;
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ui-datepicker th { color: var(--slate-500); }
+.ui-datepicker .ui-datepicker-prev, .ui-datepicker .ui-datepicker-next {
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ui-widget-content .ui-state-default {
+  background: var(--approach) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--slate-500) !important;
+  text-align: center;
+  padding: 8px 0;
+}
+/* Days with open slots stay green so "available" is obvious */
+.ui-datepicker-calendar td.available a,
+.ui-datepicker-calendar td.available a:hover {
+  background: #2ECC71 !important;
+  border-color: #2ECC71 !important;
+  color: #0A0D12 !important;
+  font-weight: 600;
+  text-shadow: none !important;
+}
+/* Selected day */
+.ui-datepicker-calendar td.available a.ui-state-active,
+.ui-widget-content .ui-state-active {
+  background: var(--beacon) !important;
+  border-color: var(--beacon) !important;
+  color: #fff !important;
+}
+
+/* ---------- Confirmation ("Thank you!") ---------- */
+.panel {
+  background: var(--runway) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+.panel-success > .panel-heading {
+  background: var(--beacon) !important;
+  border-color: var(--beacon) !important;
+  color: #fff !important;
+}
+.panel-title { font-size: 22px; }
+.panel-body { color: var(--slate-300); }
+.panel-body h1, .panel-body h2, .panel-body h3 { margin-top: 8px; }
+
+/* ---------- Footer ---------- */
+footer p { color: var(--slate-500) !important; font-size: 12px; }
+footer a { color: var(--slate-300) !important; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px) {
+  h2, .item-title { font-size: 34px; }
+  .btn { white-space: normal; }
+  #step1next, #place_order, .item-button-book .btn { width: 100%; }
+}
+
+/* ---------- Printed confirmation: plain black on white ---------- */
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  p, li, td, th, label, strong, .panel-body,
+  h1, h2, h3, h4, .page-header, .page-heading, .panel-title { color: #000 !important; }
+  .panel, .table-striped > tbody > tr:nth-of-type(odd),
+  .table-striped > tbody > tr:nth-of-type(even) { background: #fff !important; }
+  .panel-success > .panel-heading { background: #fff !important; color: #000 !important; }
+  .btn { display: none !important; }
+}
