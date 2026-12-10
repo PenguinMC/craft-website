@@ -58,6 +58,17 @@ h2.page-header { margin-top: 0; }
 /* "From $ 350" under the product title */
 #step1 > h4:not(.page-header) { color: var(--beacon) !important; font-size: 26px; }
 
+/* ---------- Checkout page: hide both item descriptions ----------
+   The long "Description" block under the photo and the short blurb
+   under the price. Delete this rule to bring them back. */
+#item_photos > h2.page-header,
+#item_photos > p,
+#item_photos > ul,
+#item_photos > ol,
+#step1 > p {
+  display: none !important;
+}
+
 /* ---------- Product cards (shop listing) ---------- */
 .item-content {
   background: var(--runway) !important;
