@@ -126,6 +126,29 @@
 .rv-photo-role .accent { color: var(--beacon); }
 
 /* Final CTA */
+/* === Student Wins: solo and checkride photo cards === */
+.rv-wins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 1100px) { .rv-wins { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 820px) { .rv-wins { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+.rv-win { background: #14171A; border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid var(--beacon); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s var(--ease), border-color .25s var(--ease); }
+.rv-win:hover { transform: translateY(-3px); border-color: rgba(230,48,39,0.55); }
+.rv-win-photo { display: flex; aspect-ratio: 5 / 4; background: var(--ink); overflow: hidden; border-bottom: 4px solid var(--beacon); }
+.rv-win-photo img { display: block; flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: cover; }
+.rv-win-photo.rv-win-n2 img + img, .rv-win-photo.rv-win-n3 img + img { border-left: 3px solid var(--beacon); }
+.rv-win-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 2px; }
+.rv-win-kicker { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+.rv-win-what { font-family: var(--display); font-weight: 800; font-style: italic; font-size: clamp(26px, 2.6vw, 38px); line-height: 0.95; text-transform: uppercase; color: #fff; }
+.rv-win-what.rv-win-long { font-size: clamp(22px, 2.1vw, 30px); }
+.rv-win-name { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2vw, 28px); line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; color: var(--beacon); margin-top: 2px; }
+.rv-win-sub { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 6px; }
+.rv-wins-hint { display: none; }
+@media (max-width: 560px) {
+  .rv-wins { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(var(--gut) * -1); padding: 4px var(--gut) 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .rv-wins::-webkit-scrollbar { display: none; }
+  .rv-win { flex: 0 0 78%; scroll-snap-align: center; }
+  .rv-win-what { font-size: 32px; } .rv-win-what.rv-win-long { font-size: 26px; } .rv-win-name { font-size: 26px; }
+  .rv-wins-hint { display: block; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+}
 .rv-cta { background: linear-gradient(135deg, rgba(230,48,39,0.08) 0%, var(--ink) 100%); border-top: 1px solid rgba(230,48,39,0.2); padding: var(--section-py) 0; position: relative; overflow: hidden; }
 .rv-cta-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(230,48,39,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(230,48,39,0.05) 1px, transparent 1px); background-size: 80px 80px; opacity: 0.5; }
 .rv-cta-inner { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 0 var(--gut); text-align: center; }
@@ -559,6 +582,200 @@
   </div>
 </section>
 
+<section class="rv-sec rv-wins-sec">
+  <div class="rv-sec-inner">
+    <div class="rv-sec-head">
+      <span class="eyebrow">Student Wins</span>
+      <h2>First solos.<br><span class="accent">Fresh certificates.</span></h2>
+      <p>Recent CRAFT students on the ramp right after the solo or the checkride. The program chips above filter these too.</p>
+    </div>
+
+    <div class="rv-wins" id="rv-wins">
+      <article class="rv-win" data-program="ppl">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/misbah-first-solo.jpg" alt="Misbah, First Solo, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:17% 50%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what">First Solo</div>
+          <div class="rv-win-name">Misbah</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="ppl">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/anastasia-first-solo.jpg" alt="Anastasia, First Solo, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:18% 50%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what">First Solo</div>
+          <div class="rv-win-name">Anastasia</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="ifr">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/averi-instrument.jpg" alt="Averi, Instrument Rated, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 52%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Instrument Rated</div>
+          <div class="rv-win-name">Averi</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="ifr">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/sam-instrument.jpg" alt="Sam, Instrument Rated, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:0% 50%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Instrument Rated</div>
+          <div class="rv-win-name">Sam</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="ifr">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/eric-instrument.jpg" alt="Eric, Instrument Rated, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:100% 50%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Instrument Rated</div>
+          <div class="rv-win-name">Eric</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="ppl">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/marina-private-pilot.jpg" alt="Marina, Private Pilot, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 57%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what">Private Pilot</div>
+          <div class="rv-win-name">Marina</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="cfi">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/will-cfi.jpg" alt="Will, Flight Instructor, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 62%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Flight Instructor</div>
+          <div class="rv-win-name">Will</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="cpl">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/reece-commercial.jpg" alt="Reece, Commercial Pilot, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 72%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Commercial Pilot</div>
+          <div class="rv-win-name">Reece</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="cpl">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/sam-commercial.jpg" alt="Sam, Commercial Pilot, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 83%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Commercial Pilot</div>
+          <div class="rv-win-name">Sam</div>
+          <div class="rv-win-sub">SINGLE &amp; MULTI ENGINE</div>
+        </div>
+      </article>
+      <article class="rv-win" data-program="ifr">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/reece-instrument.jpg" alt="Reece, Instrument Rated, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 72%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Instrument Rated</div>
+          <div class="rv-win-name">Reece</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="cfi">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/sam-cfii.jpg" alt="Sam, Cfi-I, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 48.731%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what">CFI-I</div>
+          <div class="rv-win-name">Sam</div>
+          <div class="rv-win-sub">INSTRUMENT FLIGHT INSTRUCTOR</div>
+        </div>
+      </article>
+      <article class="rv-win" data-program="ppl">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/philip-first-solo.jpg" alt="Philip, First Solo, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what">First Solo</div>
+          <div class="rv-win-name">Philip</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="cfi">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/jason-cfii.jpg" alt="Jason, Cfi-I, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 10%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what">CFI-I</div>
+          <div class="rv-win-name">Jason</div>
+          <div class="rv-win-sub">INSTRUMENT FLIGHT INSTRUCTOR</div>
+        </div>
+      </article>
+      <article class="rv-win" data-program="multi">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/jason-multi.jpg" alt="Jason, Multi-Engine Rated, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 72%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Multi-Engine Rated</div>
+          <div class="rv-win-name">Jason</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="cpl">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/steve-commercial.jpg" alt="Steve, Commercial Pilot, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 70%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Commercial Pilot</div>
+          <div class="rv-win-name">Steve</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="cfi">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/drew-cfii.jpg" alt="Drew, Cfi-I, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 67%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what">CFI-I</div>
+          <div class="rv-win-name">Drew</div>
+          <div class="rv-win-sub">INSTRUMENT FLIGHT INSTRUCTOR</div>
+        </div>
+      </article>
+      <article class="rv-win" data-program="cfi">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/jason-cfi.jpg" alt="Jason, Flight Instructor, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 62%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Flight Instructor</div>
+          <div class="rv-win-name">Jason</div>
+          
+        </div>
+      </article>
+      <article class="rv-win" data-program="ifr cpl">
+        <div class="rv-win-photo rv-win-n2"><img src="/assets/wins/reece-instrument.jpg" alt="Reece, Back To Back, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:0% 50%"><img src="/assets/wins/reece-commercial.jpg" alt="Reece, Back To Back, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what">Back To Back</div>
+          <div class="rv-win-name">Reece</div>
+          <div class="rv-win-sub">INSTRUMENT + COMMERCIAL</div>
+        </div>
+      </article>
+      <article class="rv-win" data-program="cfi multi">
+        <div class="rv-win-photo rv-win-n3"><img src="/assets/wins/jason-cfii.jpg" alt="Jason, Back To Back To Back, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 20%"><img src="/assets/wins/jason-cfi.jpg" alt="Jason, Back To Back To Back, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 40%"><img src="/assets/wins/jason-multi.jpg" alt="Jason, Back To Back To Back, CRAFT Flight Training" loading="lazy" decoding="async"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what rv-win-long">Back To Back To Back</div>
+          <div class="rv-win-name">Jason</div>
+          <div class="rv-win-sub">CFI + CFI-I + MULTI</div>
+        </div>
+      </article>
+      <article class="rv-win" data-program="ppl">
+        <div class="rv-win-photo rv-win-n1"><img src="/assets/wins/sebastian-private-pilot.jpg" alt="Sebastian, Private Pilot, CRAFT Flight Training" loading="lazy" decoding="async" style="object-position:50% 54%"></div>
+        <div class="rv-win-body">
+          <div class="rv-win-kicker">Congratulations</div>
+          <div class="rv-win-what">Private Pilot</div>
+          <div class="rv-win-name">Sebastian</div>
+          
+        </div>
+      </article>
+    </div>
+    <div class="rv-wins-hint">Swipe for more &rarr;</div>
+  </div>
+</section>
+
 <section class="rv-cta">
   <div class="rv-cta-bg"></div>
   <div class="rv-cta-inner">
@@ -651,8 +868,8 @@ document.querySelectorAll('.rv-chip').forEach(chip => {
     document.querySelectorAll('.rv-chip').forEach(c => c.classList.remove('active'));
     chip.classList.add('active');
     const f = chip.dataset.filter;
-    document.querySelectorAll('#rv-videos > [data-program], #rv-photos > [data-program]').forEach(card => {
-      const show = (f === 'all') || (card.dataset.program === f);
+    document.querySelectorAll('#rv-videos > [data-program], #rv-photos > [data-program], #rv-wins > [data-program]').forEach(card => {
+      const show = (f === 'all') || card.dataset.program.split(' ').includes(f);
       card.style.display = show ? '' : 'none';
     });
   });
