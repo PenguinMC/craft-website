@@ -38,7 +38,7 @@
 </style>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-900.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=33">
+<link rel="stylesheet" href="/assets/shared.css?v=34">
 <script src="/assets/gtag.js?v=1"></script>
 <style>
 .rv-hero { position: relative; min-height: 50vh; background: var(--ink); display: flex; align-items: center; padding: 140px 0 60px; overflow: hidden; }
@@ -61,14 +61,15 @@
 .rv-stat-num { font-family: var(--display); font-weight: 900; font-size: clamp(36px, 4vw, 52px); line-height: 1; color: var(--white); letter-spacing: -0.02em; }
 .rv-stat-num .accent { color: var(--beacon); }
 .rv-stat-num .stars { color: var(--beacon); letter-spacing: 0.05em; font-size: 0.65em; }
-.rv-stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-top: 8px; }
+.rv-stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-top: 8px; }
 
 /* Filter chips */
 .rv-filter { background: var(--ink); padding: 50px 0 0; }
 .rv-filter-inner { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
 .rv-filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; }
-.rv-filter-lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-right: 6px; }
-.rv-chip { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 14px; border-radius: 4px; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all .2s var(--ease); }
+.rv-filter-lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-right: 6px; }
+.rv-chip { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 14px; border-radius: 4px; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all .2s var(--ease); }
+.rv-chip { min-height: 44px; display: inline-flex; align-items: center; }
 .rv-chip:hover { background: rgba(230,48,39,0.08); border-color: rgba(230,48,39,0.4); color: var(--white); }
 .rv-chip.active { background: rgba(230,48,39,0.12); border-color: var(--beacon); color: var(--beacon); box-shadow: 0 0 0 1px var(--beacon), 0 0 20px rgba(230,48,39,0.25); }
 
@@ -77,7 +78,7 @@
 .rv-sec.appr { background: var(--approach); }
 .rv-sec-inner { position: relative; z-index: 2; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
 .rv-sec-head { text-align: center; margin-bottom: 40px; }
-.rv-sec-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3); padding: 6px 12px; border-radius: 4px; margin-bottom: 14px; }
+.rv-sec-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3); padding: 6px 12px; border-radius: 4px; margin-bottom: 14px; }
 .rv-sec-head h2 { font-family: var(--display); font-weight: 900; font-size: clamp(36px, 5vw, 64px); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em; margin: 0 0 12px; }
 .rv-sec-head h2 .accent { color: var(--beacon); }
 .rv-sec-head p { max-width: 600px; margin: 0 auto; font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.6; }
@@ -100,11 +101,11 @@
 .rv-video-play::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--beacon); opacity: 0; animation: rvPulse 2.4s ease-out infinite; }
 @keyframes rvPulse { 0%{transform:scale(1);opacity:0.7} 100%{transform:scale(1.4);opacity:0} }
 .rv-video-play svg { color: var(--white); width: 30px; height: 30px; margin-left: 4px; }
-.rv-video-tag { position: absolute; top: 14px; left: 14px; z-index: 3; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; padding: 5px 10px; border-radius: 3px; background: rgba(10,13,18,0.85); color: var(--beacon); border: 1px solid rgba(230,48,39,0.4); text-transform: uppercase; backdrop-filter: blur(8px); }
+.rv-video-tag { position: absolute; top: 14px; left: 14px; z-index: 3; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; padding: 5px 10px; border-radius: 3px; background: rgba(10,13,18,0.85); color: var(--beacon); border: 1px solid rgba(230,48,39,0.4); text-transform: uppercase; backdrop-filter: blur(8px); }
 .rv-video-meta { padding: 22px 24px; }
 .rv-video-meta .stars { color: var(--beacon); font-size: 16px; letter-spacing: 0.05em; margin-bottom: 10px; }
 .rv-video-meta h3 { font-family: var(--display); font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase; letter-spacing: -0.005em; margin: 0 0 6px; color: var(--white); }
-.rv-video-meta .who { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-bottom: 10px; }
+.rv-video-meta .who { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-bottom: 10px; }
 .rv-video-meta .who .accent { color: var(--beacon); }
 .rv-video-meta p { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.6; margin: 0; }
 
@@ -113,7 +114,7 @@
 .rv-photo { background: linear-gradient(180deg, var(--approach) 0%, #0E1218 100%); border: 1px solid rgba(230,48,39,0.18); border-radius: 14px; padding: 28px; position: relative; overflow: hidden; transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); display: flex; flex-direction: column; }
 .rv-photo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); z-index: 2; pointer-events: none; }
 .rv-photo:hover { transform: translateY(-4px); border-color: rgba(230,48,39,0.5); box-shadow: 0 30px 60px -25px rgba(230,48,39,0.4); }
-.rv-photo-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; padding: 4px 10px; border-radius: 3px; background: rgba(230,48,39,0.1); border: 1px solid rgba(230,48,39,0.3); color: var(--beacon); text-transform: uppercase; align-self: flex-start; margin-bottom: 14px; }
+.rv-photo-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; padding: 4px 10px; border-radius: 3px; background: rgba(230,48,39,0.1); border: 1px solid rgba(230,48,39,0.3); color: var(--beacon); text-transform: uppercase; align-self: flex-start; margin-bottom: 14px; }
 .rv-photo-stars { color: var(--beacon); font-size: 16px; letter-spacing: 0.05em; margin-bottom: 14px; }
 .rv-photo-quote { font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 22px; flex: 1; position: relative; padding-left: 18px; }
 .rv-photo-quote::before { content: "\201C"; font-family: var(--display); font-weight: 900; font-size: 48px; color: var(--beacon); line-height: 0.6; position: absolute; left: -2px; top: 8px; }
@@ -121,7 +122,7 @@
 .rv-photo-avatar { width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0; background-size: cover; background-position: center; border: 2px solid rgba(230,48,39,0.4); box-shadow: 0 0 0 2px rgba(10,13,18,0.6), 0 0 14px rgba(230,48,39,0.3); }
 .rv-photo-avatar.placeholder { background: linear-gradient(135deg, rgba(230,48,39,0.18), rgba(230,48,39,0.05)); display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: 18px; color: var(--beacon); letter-spacing: 0.04em; }
 .rv-photo-name { font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1.05; text-transform: uppercase; color: var(--white); letter-spacing: -0.005em; }
-.rv-photo-role { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-top: 4px; }
+.rv-photo-role { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-top: 4px; }
 .rv-photo-role .accent { color: var(--beacon); }
 
 /* Final CTA */
@@ -636,7 +637,8 @@
   </div>
 </footer>
 
-<script src="/assets/chatbot.js?v=2" defer></script>
+<script src="/assets/chatbot.js?v=3" defer></script>
+<script src="/assets/site-ui.js?v=1" defer></script>
 <script src="/assets/craft-captcha.js?v=2" defer></script>
 <script>
 // Mobile nav

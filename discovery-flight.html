@@ -37,7 +37,7 @@
 </style>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-900.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=33">
+<link rel="stylesheet" href="/assets/shared.css?v=34">
 <script src="/assets/gtag.js?v=1"></script>
 <style>
 /* Page-specific Discovery Flight styles */
@@ -136,7 +136,7 @@
   position: absolute; top: 16px; left: 16px; z-index: 3;
   display: inline-flex; align-items: center; gap: 6px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.22em;
   text-transform: uppercase; color: var(--white);
   padding: 5px 9px; border-radius: 3px;
   background: rgba(10,13,18,0.7);
@@ -269,7 +269,7 @@
 .df-cal-head { text-align: center; margin-bottom: 36px; }
 .df-cal-head .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.22em;
   color: var(--beacon); text-transform: uppercase;
   background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3);
   padding: 6px 12px; border-radius: 4px; margin-bottom: 18px;
@@ -302,7 +302,7 @@
 }
 .df-cal-frame-meta { display: flex; align-items: center; justify-content: space-between;
   padding: 6px 14px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 12px;
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
   letter-spacing: 0.18em; color: rgba(255,255,255,0.55); text-transform: uppercase;
 }
 .df-cal-frame-meta .live { display: inline-flex; align-items: center; gap: 6px; color: #4ade80; }
@@ -311,7 +311,13 @@
 }
 
 /* Booking call to action inside the frame */
-.df-fc-cta { text-align: center; padding: 44px 20px 40px; }
+.df-bk-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 22px 14px 0; counter-reset: dfstep; }
+.df-bk-step { position: relative; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 18px 16px 16px 60px; text-align: left; counter-increment: dfstep; }
+.df-bk-step::before { content: "0" counter(dfstep); position: absolute; left: 16px; top: 16px; font-family: var(--display); font-weight: 900; font-size: 28px; line-height: 1; color: var(--beacon); }
+.df-bk-h { font-family: var(--display); font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; }
+.df-bk-p { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 4px; line-height: 1.45; }
+@media (max-width: 720px) { .df-bk-steps { grid-template-columns: 1fr; padding: 16px 4px 0; } }
+.df-fc-cta { text-align: center; padding: 32px 20px 36px; }
 .df-fc-cta .btn { font-size: 20px; padding: 20px 36px; }
 .df-fc-cta p { margin: 18px 0 0; font-size: 13px; color: rgba(255,255,255,0.55); }
 @media (max-width: 720px) { .df-fc-cta .btn { width: 100%; justify-content: center; white-space: normal; } }
@@ -319,12 +325,12 @@
 /* Pills under embed */
 .df-cal-pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 22px; }
 .df-cal-pill { display: inline-flex; align-items: center; gap: 8px;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
   letter-spacing: 0.16em; text-transform: uppercase;
   padding: 8px 14px; border-radius: 4px;
   background: rgba(230,48,39,0.08); border: 1px solid rgba(230,48,39,0.3); color: var(--beacon);
 }
-.df-cal-pill::before { content: "▸"; font-size: 10px; }
+.df-cal-pill::before { content: "▸"; font-size: 11px; }
 
 /* Fallback link in case the script fails to load */
 .df-cal-fallback { text-align: center; margin-top: 16px; font-size: 13px; color: rgba(255,255,255,0.6); }
@@ -654,6 +660,11 @@
         <span>Discovery Flight &middot; <span style="color:var(--beacon)"><span class="price">$<span data-price="discovery_flight" data-fmt="comma">325</span></span></span></span>
         <span class="live">Live Availability</span>
       </div>
+      <div class="df-bk-steps">
+        <div class="df-bk-step"><div class="df-bk-h">Pick a date</div><div class="df-bk-p">Choose a day and time from live availability.</div></div>
+        <div class="df-bk-step"><div class="df-bk-h">Add passengers</div><div class="df-bk-p">Name, age and weight for everyone flying.</div></div>
+        <div class="df-bk-step"><div class="df-bk-h">Pay online</div><div class="df-bk-p">Secure checkout. Your confirmation arrives by email.</div></div>
+      </div>
       <div class="df-fc-cta">
         <a href="https://www.flightcircle.com/shop/fbfb8b90f4af/4000039272" class="btn btn-primary btn-arrow">Pick a Date &amp; Book</a>
         <p>Opens our secure booking page, powered by Flight Circle.</p>
@@ -746,7 +757,7 @@
 .footer-top { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 56px; }
 @media (max-width: 980px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; } }
 @media (max-width: 600px) { .footer-top { grid-template-columns: 1fr; gap: 32px; } }
-.footer-col h4 { color: var(--beacon); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; margin-bottom: 22px; }
+.footer-col h4 { color: var(--beacon); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; margin-bottom: 22px; }
 .footer-col ul { gap: 12px; }
 .footer-col a { font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.78); }
 .footer-col a:hover { color: var(--white); }
@@ -773,20 +784,20 @@
 .df-pay-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); }
 .df-pay-readout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 28px; }
 @media (max-width: 720px) { .df-pay-readout { grid-template-columns: 1fr; gap: 20px; } }
-.df-pay-readout-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; margin-bottom: 8px; }
+.df-pay-readout-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; margin-bottom: 8px; }
 .df-pay-readout-num { font-family: var(--display); font-weight: 900; font-size: clamp(56px, 8vw, 96px); line-height: 1; letter-spacing: -0.02em; color: var(--white); }
 .df-pay-readout-num small { font-family: var(--body); font-weight: 500; font-size: 0.32em; color: rgba(255,255,255,0.55); margin-left: 6px; vertical-align: super; }
 .df-pay-readout-sub { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 12px; line-height: 1.55; }
 .df-pay-readout-r { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .df-pay-stat { background: rgba(10,13,18,0.6); border: 1px solid rgba(230,48,39,0.18); border-radius: 8px; padding: 16px; }
 .df-pay-stat-num { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1; color: var(--white); margin-bottom: 6px; }
-.df-pay-stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.16em; color: rgba(255,255,255,0.55); text-transform: uppercase; line-height: 1.4; }
+.df-pay-stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; color: rgba(255,255,255,0.55); text-transform: uppercase; line-height: 1.4; }
 .df-pay-controls { display: grid; gap: 28px; }
 .df-pay-ctrl-row { display: grid; gap: 12px; }
-.df-pay-ctrl-label { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+.df-pay-ctrl-label { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
 .df-pay-ctrl-val { color: var(--beacon); font-weight: 700; }
 .df-pay-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-.df-pay-tab { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 10px 14px; border-radius: 4px; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all .2s var(--ease); }
+.df-pay-tab { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 10px 14px; border-radius: 4px; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all .2s var(--ease); }
 .df-pay-tab:hover { background: rgba(230,48,39,0.08); border-color: rgba(230,48,39,0.4); color: var(--white); }
 .df-pay-tab.active { background: rgba(230,48,39,0.12); border-color: var(--beacon); color: var(--beacon); box-shadow: 0 0 0 1px var(--beacon), 0 0 18px rgba(230,48,39,0.25); }
 .df-pay-slider { width: 100%; -webkit-appearance: none; appearance: none; height: 24px; background: transparent; cursor: pointer; }
@@ -794,7 +805,7 @@
 .df-pay-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; background: var(--white); border: 2px solid var(--beacon); border-radius: 50%; margin-top: -10px; box-shadow: 0 4px 12px rgba(230,48,39,0.4); cursor: pointer; }
 .df-pay-slider::-moz-range-track { background: rgba(255,255,255,0.08); height: 6px; border-radius: 3px; }
 .df-pay-slider::-moz-range-thumb { width: 24px; height: 24px; background: var(--white); border: 2px solid var(--beacon); border-radius: 50%; cursor: pointer; }
-.df-pay-ctrl-hint { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.df-pay-ctrl-hint { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
 .df-pay-fine { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 24px; line-height: 1.6; }
 .df-pay-fine strong { color: var(--white); font-weight: 600; }
 .df-pay-cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
@@ -893,7 +904,8 @@ $df('df-pay-year')?.addEventListener('input', recalcPay);
 recalcPay();
 </script>
 
-<script src="/assets/chatbot.js?v=2" defer></script>
+<script src="/assets/chatbot.js?v=3" defer></script>
+<script src="/assets/site-ui.js?v=1" defer></script>
 <script src="/assets/craft-captcha.js?v=2" defer></script>
 <script src="/assets/price-sync.js" defer></script>
 </body>

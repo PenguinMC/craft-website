@@ -82,6 +82,7 @@
 
 .cb-quick { padding: 10px 14px 4px; display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.06); }
 .cb-quick-btn { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 11px; border-radius: 4px; background: rgba(230,48,39,0.08); border: 1px solid rgba(230,48,39,0.3); color: var(--beacon, #E63027); cursor: pointer; transition: all .15s; }
+.cb-quick-btn { min-height: 44px; display: inline-flex; align-items: center; font-size: 11px; }
 .cb-quick-btn:hover { background: rgba(230,48,39,0.15); border-color: var(--beacon, #E63027); color: #fff; }
 
 .cb-input-row { padding: 12px 14px 16px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; gap: 8px; }

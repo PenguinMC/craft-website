@@ -38,7 +38,7 @@
 </style>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-900.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=33">
+<link rel="stylesheet" href="/assets/shared.css?v=34">
 <script src="/assets/gtag.js?v=1"></script>
 <style>
 .cr-hero { position: relative; min-height: 50vh; background: var(--ink); display: flex; align-items: center; padding: 140px 0 60px; overflow: hidden; }
@@ -58,9 +58,9 @@
 .cr-role { background: linear-gradient(180deg, var(--approach) 0%, #0E1218 100%); border: 1px solid rgba(230,48,39,0.18); border-radius: 12px; padding: 28px; position: relative; overflow: hidden; transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
 .cr-role::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); }
 .cr-role:hover { transform: translateY(-4px); border-color: rgba(230,48,39,0.5); box-shadow: 0 30px 60px -25px rgba(230,48,39,0.4); }
-.cr-role-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--beacon); padding: 4px 10px; border-radius: 3px; background: rgba(230,48,39,0.1); border: 1px solid rgba(230,48,39,0.3); margin-bottom: 14px; }
+.cr-role-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--beacon); padding: 4px 10px; border-radius: 3px; background: rgba(230,48,39,0.1); border: 1px solid rgba(230,48,39,0.3); margin-bottom: 14px; }
 .cr-role h3 { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; text-transform: uppercase; letter-spacing: -0.005em; margin: 0 0 8px; }
-.cr-role-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-bottom: 14px; }
+.cr-role-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-bottom: 14px; }
 .cr-role-desc { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.55; }
 
 /* Resume form */
@@ -68,7 +68,7 @@
 .cr-form-sec::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(230,48,39,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(230,48,39,0.04) 1px, transparent 1px); background-size: 64px 64px; opacity: 0.5; pointer-events: none; }
 .cr-form-inner { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 0 var(--gut); }
 .cr-form-head { text-align: center; margin-bottom: 40px; }
-.cr-form-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3); padding: 6px 12px; border-radius: 4px; margin-bottom: 18px; }
+.cr-form-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3); padding: 6px 12px; border-radius: 4px; margin-bottom: 18px; }
 .cr-form-head h2 { font-family: var(--display); font-weight: 900; font-size: clamp(36px, 5vw, 64px); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em; margin: 0 0 12px; }
 .cr-form-head h2 .accent { color: var(--beacon); }
 .cr-form-head p { font-size: 15px; color: rgba(255,255,255,0.65); }
@@ -78,7 +78,7 @@
 .cr-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 600px) { .cr-form-row { grid-template-columns: 1fr; } }
 .cr-form-field { display: grid; gap: 6px; }
-.cr-form-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+.cr-form-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
 .cr-form-label .req { color: var(--beacon); }
 .cr-form input, .cr-form select, .cr-form textarea { padding: 14px 16px; font: inherit; font-size: 15px; color: var(--white); background: rgba(10,13,18,0.7); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; transition: border-color .2s var(--ease), background .2s var(--ease); font-family: inherit; }
 .cr-form input::placeholder, .cr-form textarea::placeholder { color: rgba(255,255,255,0.35); }
@@ -91,7 +91,7 @@
 .cr-file-icon { font-family: var(--display); font-weight: 900; font-size: 28px; color: var(--beacon); }
 .cr-file-text { display: flex; flex-direction: column; gap: 2px; }
 .cr-file-prim { font-size: 14px; font-weight: 600; color: var(--white); }
-.cr-file-sec { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+.cr-file-sec { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: rgba(255,255,255,0.5); text-transform: uppercase; }
 .cr-form-fine { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 4px; }
 .cr-form button[type=submit] { padding: 16px 32px; background: var(--beacon); color: var(--white); border: none; border-radius: 6px; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 8px 24px rgba(230,48,39,0.35), 0 0 0 1px rgba(230,48,39,0.4); transition: all .2s var(--ease); justify-self: start; }
 .cr-form button[type=submit]:hover { background: var(--beacon-dark); transform: translateY(-1px); }
@@ -374,7 +374,8 @@
   </div>
 </footer>
 
-<script src="/assets/chatbot.js?v=2" defer></script>
+<script src="/assets/chatbot.js?v=3" defer></script>
+<script src="/assets/site-ui.js?v=1" defer></script>
 <script src="/assets/craft-captcha.js?v=2" defer></script>
 <script>
 document.querySelector('[data-mobile-toggle]')?.addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));

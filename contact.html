@@ -38,7 +38,7 @@
 </style>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-900.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=33">
+<link rel="stylesheet" href="/assets/shared.css?v=34">
 <script src="/assets/gtag.js?v=1"></script>
 <style>
 .ct-hero { position: relative; min-height: 50vh; background: var(--ink); display: flex; align-items: center; padding: 140px 0 60px; overflow: hidden; }
@@ -61,11 +61,11 @@
 .ct-channel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); }
 .ct-channel:hover { transform: translateY(-4px); border-color: rgba(230,48,39,0.55); box-shadow: 0 30px 60px -25px rgba(230,48,39,0.4); }
 .ct-channel-icon { width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 10px; background: rgba(230,48,39,0.12); border: 1px solid rgba(230,48,39,0.4); display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: 26px; color: var(--beacon); box-shadow: inset 0 0 14px rgba(230,48,39,0.15); }
-.ct-channel-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--beacon); margin-bottom: 10px; }
+.ct-channel-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--beacon); margin-bottom: 10px; }
 .ct-channel-prim { font-family: var(--display); font-weight: 900; font-size: 26px; color: var(--white); line-height: 1.1; margin-bottom: 8px; word-break: break-word; }
 .ct-channel-prim.tel { color: var(--beacon); font-size: 30px; }
 .ct-channel-sec { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 14px; line-height: 1.5; }
-.ct-channel-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: rgba(255,255,255,0.4); text-transform: uppercase; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+.ct-channel-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: rgba(255,255,255,0.4); text-transform: uppercase; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
 
 /* Form + map two-up */
 .ct-main { background: var(--approach); padding: var(--section-py) 0; position: relative; overflow: hidden; }
@@ -76,7 +76,7 @@
 .ct-form-card { background: linear-gradient(180deg, var(--approach) 0%, #0E1218 100%); border: 1px solid rgba(230,48,39,0.3); border-radius: 14px; padding: 36px; box-shadow: 0 30px 60px -25px rgba(230,48,39,0.4); position: relative; overflow: hidden; }
 .ct-form-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); }
 .ct-form-head { margin-bottom: 24px; }
-.ct-form-head .lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; margin-bottom: 8px; }
+.ct-form-head .lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; margin-bottom: 8px; }
 .ct-form-head h2 { font-family: var(--display); font-weight: 900; font-size: clamp(32px, 4vw, 44px); line-height: 1; text-transform: uppercase; letter-spacing: -0.005em; margin: 0; }
 .ct-form-head h2 .accent { color: var(--beacon); }
 .ct-form-head p { font-size: 14px; color: rgba(255,255,255,0.65); margin-top: 10px; }
@@ -85,7 +85,7 @@
 .ct-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 600px) { .ct-form-row { grid-template-columns: 1fr; } }
 .ct-form-field { display: grid; gap: 6px; }
-.ct-form-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+.ct-form-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
 .ct-form-label .req { color: var(--beacon); }
 .ct-form input, .ct-form select, .ct-form textarea { padding: 13px 16px; font: inherit; font-size: 15px; color: var(--white); background: rgba(10,13,18,0.7); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; transition: border-color .2s var(--ease), background .2s var(--ease); font-family: inherit; }
 .ct-form input::placeholder, .ct-form textarea::placeholder { color: rgba(255,255,255,0.35); }
@@ -101,13 +101,13 @@
 .ct-side { display: grid; gap: 18px; align-content: start; }
 .ct-side-panel { background: linear-gradient(180deg, var(--approach) 0%, #0E1218 100%); border: 1px solid rgba(230,48,39,0.25); border-radius: 14px; padding: 28px; position: relative; overflow: hidden; }
 .ct-side-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); }
-.ct-side-head { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; margin-bottom: 14px; }
+.ct-side-head { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; margin-bottom: 14px; }
 .ct-side-panel h3 { font-family: var(--display); font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase; letter-spacing: -0.005em; margin: 0 0 14px; }
 .ct-side-panel h3 .accent { color: var(--beacon); }
 .ct-hours-row { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.78); }
 .ct-ops-callout { margin-top: 22px; padding: 18px 20px; background: linear-gradient(180deg, rgba(230,48,39,0.1) 0%, rgba(230,48,39,0.04) 100%); border: 1px solid rgba(230,48,39,0.4); border-radius: 10px; position: relative; overflow: hidden; }
 .ct-ops-callout::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); }
-.ct-ops-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; margin-bottom: 6px; }
+.ct-ops-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; margin-bottom: 6px; }
 .ct-ops-h { font-family: var(--display); font-weight: 900; font-size: 38px; line-height: 1; letter-spacing: -0.02em; color: #fff; margin-bottom: 8px; }
 .ct-ops-sub { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.55; }
 .ct-hours-row:first-of-type { border-top: none; padding-top: 4px; }
@@ -454,7 +454,8 @@
   </div>
 </footer>
 
-<script src="/assets/chatbot.js?v=2" defer></script>
+<script src="/assets/chatbot.js?v=3" defer></script>
+<script src="/assets/site-ui.js?v=1" defer></script>
 <script src="/assets/craft-captcha.js?v=2" defer></script>
 <script>
 document.querySelector('[data-mobile-toggle]')?.addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));

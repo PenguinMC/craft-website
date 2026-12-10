@@ -38,7 +38,7 @@
 </style>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-900.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=33">
+<link rel="stylesheet" href="/assets/shared.css?v=34">
 <script src="/assets/gtag.js?v=1"></script>
 <style>
 .cs-hero { position: relative; min-height: 64vh; background: #000; display: flex; align-items: center; padding: 140px 0 80px; overflow: hidden; }
@@ -62,7 +62,7 @@
 @media (max-width: 720px) { .cs-hero-stats { grid-template-columns: repeat(2,1fr); } }
 .cs-hero-stat-num { font-family: var(--display); font-weight: 900; font-size: 36px; color: var(--white); line-height: 1; letter-spacing: -0.02em; }
 .cs-hero-stat-num .accent { color: var(--beacon); }
-.cs-hero-stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; color: rgba(255,255,255,0.45); text-transform: uppercase; margin-top: 6px; }
+.cs-hero-stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: rgba(255,255,255,0.45); text-transform: uppercase; margin-top: 6px; }
 
 .cs-price-band { background: linear-gradient(180deg, var(--approach) 0%, #0E1218 100%); border-top: 1px solid rgba(230,48,39,0.2); border-bottom: 1px solid rgba(230,48,39,0.2); padding: 40px 0; }
 .cs-price-grid { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -70,7 +70,7 @@
 .cs-price-card { background: rgba(10,13,18,0.55); border: 1px solid rgba(230,48,39,0.25); border-radius: 10px; padding: 26px 28px; position: relative; overflow: hidden; transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
 .cs-price-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); }
 .cs-price-card:hover { transform: translateY(-3px); border-color: rgba(230,48,39,0.55); box-shadow: 0 30px 60px -25px rgba(230,48,39,0.4); }
-.cs-price-card .lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 4px; }
+.cs-price-card .lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 4px; }
 .cs-price-card .num { font-family: var(--display); font-weight: 900; font-size: 64px; color: var(--white); line-height: 1; letter-spacing: -0.02em; }
 .cs-price-card .num .accent { color: var(--beacon); }
 .cs-price-card .sub { font-size: 17px !important; color: rgba(255,255,255,0.85) !important; line-height: 1.6 !important; margin-top: 12px !important; font-weight: 500 !important; }
@@ -81,7 +81,7 @@
 .cs-sec-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(230,48,39,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(230,48,39,0.04) 1px, transparent 1px); background-size: 64px 64px; opacity: 0.5; pointer-events: none; }
 .cs-sec-inner { position: relative; z-index: 2; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
 .cs-sec-head { text-align: center; margin-bottom: 50px; }
-.cs-sec-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3); padding: 6px 12px; border-radius: 4px; margin-bottom: 18px; }
+.cs-sec-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3); padding: 6px 12px; border-radius: 4px; margin-bottom: 18px; }
 .cs-sec-head h2 { font-family: var(--display); font-weight: 900; font-size: clamp(36px, 5.5vw, 72px); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em; margin: 0 0 12px; }
 .cs-sec-head h2 .accent { color: var(--beacon); }
 .cs-sec-head p { max-width: 640px; margin: 0 auto; font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.6; }
@@ -92,7 +92,7 @@
 .cs-man { background: linear-gradient(180deg, var(--approach) 0%, #0E1218 100%); border: 1px solid rgba(230,48,39,0.18); border-radius: 12px; padding: 28px; position: relative; overflow: hidden; transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
 .cs-man::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); }
 .cs-man:hover { transform: translateY(-4px); border-color: rgba(230,48,39,0.5); box-shadow: 0 30px 60px -25px rgba(230,48,39,0.4); }
-.cs-man-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--beacon); margin-bottom: 10px; }
+.cs-man-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: var(--beacon); margin-bottom: 10px; }
 .cs-man h3 { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; text-transform: uppercase; letter-spacing: -0.005em; margin: 0 0 10px; }
 .cs-man p { font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.55; margin: 0; }
 
@@ -105,14 +105,14 @@
 .cs-panel h3 .accent { color: var(--beacon); }
 .cs-panel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .cs-panel li { padding-left: 18px; position: relative; font-size: 13px; color: rgba(255,255,255,0.76); line-height: 1.5; }
-.cs-panel li::before { content: "▸"; position: absolute; left: 0; top: 0; color: var(--beacon); font-weight: 700; font-size: 11px; }
+.cs-panel li::before { content: "▸"; position: absolute; left: 0; top: 0; color: var(--beacon); font-weight: 700; font-size: 12px; }
 
 /* 6-Day Course Timeline */
 .cs-days-sec { padding: var(--section-py) 0; position: relative; overflow: hidden; background: linear-gradient(180deg, var(--ink) 0%, rgba(230,48,39,0.04) 50%, var(--ink) 100%); }
 .cs-days-sec::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(230,48,39,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(230,48,39,0.04) 1px, transparent 1px); background-size: 80px 80px; opacity: 0.5; pointer-events: none; }
 .cs-days-inner { position: relative; z-index: 3; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
 .cs-days-head { text-align: center; margin-bottom: 50px; max-width: 760px; margin-left: auto; margin-right: auto; }
-.cs-days-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3); padding: 6px 12px; border-radius: 4px; }
+.cs-days-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3); padding: 6px 12px; border-radius: 4px; }
 .cs-days-head h2 { font-family: var(--display); font-weight: 900; font-size: clamp(40px, 6vw, 72px); text-transform: uppercase; letter-spacing: -0.01em; margin: 14px 0 12px; line-height: 0.95; }
 .cs-days-head h2 .accent { color: var(--beacon); }
 .cs-days-head p { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.65; }
@@ -129,10 +129,10 @@
 .cs-day-title .accent { color: var(--beacon); }
 .cs-day ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .cs-day li { padding-left: 16px; position: relative; font-size: 13px; color: rgba(255,255,255,0.76); line-height: 1.5; }
-.cs-day li::before { content: "▸"; position: absolute; left: 0; top: 0; color: var(--beacon); font-weight: 700; font-size: 10px; }
+.cs-day li::before { content: "▸"; position: absolute; left: 0; top: 0; color: var(--beacon); font-weight: 700; font-size: 11px; }
 .cs-day.final .cs-day-title { color: #fff; }
 .cs-day.final .cs-day-body { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.55; }
-.cs-day-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; color: var(--beacon); text-transform: uppercase; padding: 4px 10px; border-radius: 3px; background: rgba(230,48,39,0.1); border: 1px solid rgba(230,48,39,0.4); margin-top: 14px; }
+.cs-day-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: var(--beacon); text-transform: uppercase; padding: 4px 10px; border-radius: 3px; background: rgba(230,48,39,0.1); border: 1px solid rgba(230,48,39,0.4); margin-top: 14px; }
 .cs-panel.warn { border-color: rgba(255,200,0,0.3); }
 .cs-panel.warn::before { background: linear-gradient(90deg, transparent, #ffc800, transparent); }
 
@@ -617,7 +617,8 @@
   </div>
 </footer>
 
-<script src="/assets/chatbot.js?v=2" defer></script>
+<script src="/assets/chatbot.js?v=3" defer></script>
+<script src="/assets/site-ui.js?v=1" defer></script>
 <script src="/assets/craft-captcha.js?v=2" defer></script>
 <script>
 document.querySelector('[data-mobile-toggle]')?.addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));

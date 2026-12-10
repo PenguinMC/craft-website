@@ -38,7 +38,7 @@
 </style>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-900.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=33">
+<link rel="stylesheet" href="/assets/shared.css?v=34">
 <script src="/assets/gtag.js?v=1"></script>
 <style>
 /* HERO — restored "Rated in Weeks. Not Years." big-type style */
@@ -64,8 +64,8 @@
 @media (max-width: 720px) { .acx-hero-stats { grid-template-columns: repeat(2,1fr); } }
 .acx-hero-stat-num { font-family: var(--display); font-weight: 900; font-size: 36px; color: var(--white); line-height: 1; letter-spacing: -0.02em; }
 .acx-hero-stat-num .accent { color: var(--beacon); }
-.acx-hero-stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; color: rgba(255,255,255,0.45); text-transform: uppercase; margin-top: 4px; }
-.acx-hero-meta { position: absolute; bottom: 30px; right: var(--gut); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+.acx-hero-stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: rgba(255,255,255,0.45); text-transform: uppercase; margin-top: 4px; }
+.acx-hero-meta { position: absolute; bottom: 30px; right: var(--gut); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: rgba(255,255,255,0.4); text-transform: uppercase; }
 .acx-hero-meta .accent { color: var(--beacon); }
 @media (max-width: 880px) { .acx-hero-meta { display: none; } }
 
@@ -74,7 +74,7 @@
 .acx-adv::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(230,48,39,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(230,48,39,0.04) 1px, transparent 1px); background-size: 80px 80px; opacity: 0.5; pointer-events: none; }
 .acx-adv-inner { position: relative; z-index: 2; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
 .acx-adv-head { text-align: center; margin: 0 auto 56px; max-width: 760px; }
-.acx-adv-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3); padding: 6px 12px; border-radius: 4px; }
+.acx-adv-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; background: rgba(230,48,39,0.06); border: 1px solid rgba(230,48,39,0.3); padding: 6px 12px; border-radius: 4px; }
 .acx-adv-head h2 { font-family: var(--display); font-weight: 900; font-size: clamp(40px, 6vw, 72px); text-transform: uppercase; letter-spacing: -0.01em; margin: 16px 0 14px; line-height: 0.95; }
 .acx-adv-head h2 .accent { color: var(--beacon); }
 .acx-adv-head p { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.65; }
@@ -86,7 +86,7 @@
 .acx-adv-card:hover { transform: translateY(-4px); }
 .acx-adv-card.legacy:hover { border-color: rgba(255,255,255,0.18); }
 .acx-adv-card.craft:hover { border-color: var(--beacon); box-shadow: 0 30px 70px -25px rgba(230,48,39,0.65); }
-.acx-adv-tag { position: absolute; top: 16px; left: 16px; z-index: 3; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; padding: 6px 12px; border-radius: 3px; backdrop-filter: blur(8px); }
+.acx-adv-tag { position: absolute; top: 16px; left: 16px; z-index: 3; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; padding: 6px 12px; border-radius: 3px; backdrop-filter: blur(8px); }
 .acx-adv-card.legacy .acx-adv-tag { background: rgba(20,24,31,0.7); color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.15); }
 .acx-adv-card.craft .acx-adv-tag { background: rgba(230,48,39,0.15); color: var(--beacon); border: 1px solid rgba(230,48,39,0.5); }
 .acx-adv-img-wrap { position: relative; width: 100%; aspect-ratio: 16/10; overflow: hidden; background: #000; }
@@ -102,7 +102,7 @@
 .acx-adv-vs::before, .acx-adv-vs::after { content: ""; flex: 1; max-width: 80px; height: 1px; background: linear-gradient(90deg, transparent, rgba(230,48,39,0.4), transparent); }
 .acx-adv-takeaway { background: linear-gradient(180deg, rgba(230,48,39,0.06) 0%, var(--approach) 100%); border: 1px solid rgba(230,48,39,0.3); border-radius: 12px; padding: 28px 32px; margin-top: 12px; position: relative; }
 .acx-adv-takeaway::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); border-radius: 12px 12px 0 0; }
-.acx-adv-takeaway-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; margin-bottom: 10px; }
+.acx-adv-takeaway-lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; color: var(--beacon); text-transform: uppercase; margin-bottom: 10px; }
 .acx-adv-takeaway-h { font-family: var(--display); font-weight: 800; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.2; text-transform: uppercase; letter-spacing: -0.005em; color: #fff; margin: 0 0 8px; }
 .acx-adv-takeaway-h .accent { color: var(--beacon); }
 .acx-adv-takeaway p { font-size: 15px; color: rgba(255,255,255,0.78); line-height: 1.65; margin: 0; }
@@ -122,16 +122,16 @@
 .acx-card:hover { transform: translateY(-4px); border-color: rgba(230,48,39,0.55); box-shadow: 0 30px 60px -25px rgba(230,48,39,0.4); }
 .acx-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
 .acx-card-icon { width: 44px; height: 44px; border-radius: 8px; background: rgba(230,48,39,0.12); border: 1px solid rgba(230,48,39,0.4); display: grid; place-items: center; color: var(--beacon); flex-shrink: 0; box-shadow: inset 0 0 12px rgba(230,48,39,0.15); }
-.acx-card-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); padding: 4px 10px; border-radius: 3px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }
+.acx-card-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); padding: 4px 10px; border-radius: 3px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }
 .acx-card h3 { font-family: var(--display); font-weight: 900; font-size: 38px; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; margin: 0 0 6px; color: var(--white); }
 .acx-card h3 .accent { color: var(--beacon); }
-.acx-card-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--beacon); text-transform: uppercase; margin-bottom: 14px; }
+.acx-card-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: var(--beacon); text-transform: uppercase; margin-bottom: 14px; }
 .acx-card-blurb { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.65; margin-bottom: 22px; flex: 1; }
 .acx-card-specs { display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 22px; flex-wrap: wrap; }
 .acx-card-spec { flex: 1; min-width: 90px; }
 .acx-card-spec .num { font-family: var(--display); font-weight: 900; font-size: 22px; color: var(--white); line-height: 1; letter-spacing: -0.01em; }
 .acx-card-spec .num .accent { color: var(--beacon); }
-.acx-card-spec .lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.18em; color: rgba(255,255,255,0.45); text-transform: uppercase; margin-top: 4px; }
+.acx-card-spec .lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: rgba(255,255,255,0.45); text-transform: uppercase; margin-top: 4px; }
 .acx-card-cta { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--beacon); color: var(--white); border: 1px solid var(--beacon); border-radius: 6px; cursor: pointer; text-decoration: none; transition: all .2s var(--ease); box-shadow: 0 6px 18px rgba(230,48,39,0.3); }
 .acx-card-cta:hover { background: var(--beacon-dark); border-color: var(--beacon-dark); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(230,48,39,0.45); }
 .acx-card-cta::after { content: "→"; transition: transform .2s; }
@@ -154,7 +154,7 @@
 .acx-flow-num { font-family: var(--display); font-weight: 900; font-size: 52px; line-height: 1; letter-spacing: -0.02em; color: var(--beacon); margin-bottom: 4px; }
 .acx-flow-title { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -0.005em; text-transform: uppercase; color: var(--white); margin: 0 0 8px; }
 .acx-flow-desc { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.55; margin: 0; }
-.acx-flow-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; color: var(--beacon); text-transform: uppercase; margin-top: 12px; padding: 5px 10px; background: rgba(230,48,39,0.08); border: 1px solid rgba(230,48,39,0.3); border-radius: 3px; }
+.acx-flow-tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: var(--beacon); text-transform: uppercase; margin-top: 12px; padding: 5px 10px; background: rgba(230,48,39,0.08); border: 1px solid rgba(230,48,39,0.3); border-radius: 3px; }
 .acx-dpe-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 40px; padding: 14px 26px; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--beacon); color: var(--white); border: 1px solid var(--beacon); border-radius: 6px; text-decoration: none; transition: all .2s var(--ease); box-shadow: 0 8px 22px rgba(230,48,39,0.3); }
 .acx-dpe-cta:hover { background: var(--beacon-dark); border-color: var(--beacon-dark); transform: translateY(-1px); box-shadow: 0 12px 28px rgba(230,48,39,0.45); }
 .acx-dpe-cta::after { content: "→"; transition: transform .2s; }
@@ -630,7 +630,8 @@
   </div>
 </footer>
 
-<script src="/assets/chatbot.js?v=2" defer></script>
+<script src="/assets/chatbot.js?v=3" defer></script>
+<script src="/assets/site-ui.js?v=1" defer></script>
 <script src="/assets/craft-captcha.js?v=2" defer></script>
 <script>
 document.querySelector('[data-mobile-toggle]')?.addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));

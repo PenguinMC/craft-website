@@ -38,7 +38,7 @@
 </style>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-900.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=33">
+<link rel="stylesheet" href="/assets/shared.css?v=34">
 <script src="/assets/gtag.js?v=1"></script>
 <style>
 .tm-hero { position: relative; min-height: 50vh; background: var(--ink); display: flex; align-items: center; padding: 140px 0 60px; overflow: hidden; }
@@ -62,10 +62,10 @@
 .tm-feat-photo:hover img { transform: scale(1.06); }
 .tm-feat-photo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--beacon), transparent); z-index: 3; }
 .tm-feat-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(10,13,18,0.6) 100%); pointer-events: none; }
-.tm-feat-badge { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--white); padding: 5px 9px; border-radius: 3px; background: rgba(10,13,18,0.7); border: 1px solid rgba(230,48,39,0.5); backdrop-filter: blur(4px); z-index: 4; }
+.tm-feat-badge { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--white); padding: 5px 9px; border-radius: 3px; background: rgba(10,13,18,0.7); border: 1px solid rgba(230,48,39,0.5); backdrop-filter: blur(4px); z-index: 4; }
 .tm-feat-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--beacon); box-shadow: 0 0 6px var(--beacon); animation: tmDot 1.4s ease-in-out infinite; }
 .tm-feat-info { display: flex; flex-direction: column; justify-content: center; }
-.tm-feat-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--beacon); margin-bottom: 14px; }
+.tm-feat-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--beacon); margin-bottom: 14px; }
 .tm-feat-name { font-family: var(--display); font-weight: 900; font-size: clamp(40px, 5vw, 64px); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em; margin: 0 0 6px; }
 .tm-feat-name .accent { color: var(--beacon); }
 .tm-feat-role { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 22px; }
@@ -82,7 +82,7 @@
 .tm-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; padding-bottom: 16px; border-bottom: 1px solid rgba(230,48,39,0.2); }
 .tm-group-title { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.5vw, 44px); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em; }
 .tm-group-title .accent { color: var(--beacon); }
-.tm-group-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+.tm-group-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: rgba(255,255,255,0.5); text-transform: uppercase; }
 
 /* Card grid (flip cards) */
 .tm-grid { display: grid; gap: 18px; }
@@ -100,12 +100,12 @@
 .tm-card:hover .tm-card-front-bg::after { transform: rotate(8deg) scale(1.05); }
 .tm-card-front-info { position: relative; z-index: 2; }
 .tm-card-name { font-family: var(--display); font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 4px; color: var(--white); }
-.tm-card-role { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; color: var(--beacon); text-transform: uppercase; }
-.tm-card-hint { position: absolute; top: 16px; right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.18em; color: rgba(255,255,255,0.4); text-transform: uppercase; z-index: 3; }
+.tm-card-role { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: var(--beacon); text-transform: uppercase; }
+.tm-card-hint { position: absolute; top: 16px; right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: rgba(255,255,255,0.4); text-transform: uppercase; z-index: 3; }
 .tm-card-hint::before { content: "↻ "; color: var(--beacon); }
 .tm-card-back { transform: rotateY(180deg); padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; background: linear-gradient(180deg, rgba(230,48,39,0.12) 0%, var(--approach) 60%, #0E1218 100%); border-color: var(--beacon); }
 .tm-card-back-name { font-family: var(--display); font-weight: 900; font-size: 18px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; color: var(--white); }
-.tm-card-back-role { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--beacon); text-transform: uppercase; }
+.tm-card-back-role { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--beacon); text-transform: uppercase; }
 .tm-card-back-bio { font-size: 12px; color: rgba(255,255,255,0.78); line-height: 1.55; }
 .tm-card-back-meta { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; color: rgba(255,255,255,0.45); text-transform: uppercase; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); }
 
@@ -470,7 +470,8 @@
   </div>
 </footer>
 
-<script src="/assets/chatbot.js?v=2" defer></script>
+<script src="/assets/chatbot.js?v=3" defer></script>
+<script src="/assets/site-ui.js?v=1" defer></script>
 <script src="/assets/craft-captcha.js?v=2" defer></script>
 <script>
 document.querySelector('[data-mobile-toggle]')?.addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));
