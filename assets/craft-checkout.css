@@ -58,16 +58,23 @@ h2.page-header { margin-top: 0; }
 /* "From $ 350" under the product title */
 #step1 > h4:not(.page-header) { color: var(--beacon) !important; font-size: 26px; }
 
-/* ---------- Checkout page: hide both item descriptions ----------
-   The long "Description" block under the photo and the short blurb
-   under the price. Delete this rule to bring them back. */
-#item_photos > h2.page-header,
-#item_photos > p,
-#item_photos > ul,
-#item_photos > ol,
-#step1 > p {
+/* ---------- Checkout page: description block ----------
+   Show the long description under the photo, titled "Discovery Flight"
+   instead of "Description". The short blurb and the second title in the
+   booking column are hidden so nothing repeats. */
+#item_photos > h2.page-header {
+  font-size: 0 !important;      /* hides the word "Description" */
+  margin-top: 28px;
+}
+#item_photos > h2.page-header::before {
+  content: "Discovery Flight";
+  font-size: 44px;
+}
+#step1 > p,
+#step1 > h2.page-header {
   display: none !important;
 }
+#step1 > h4:not(.page-header) { margin-top: 0; }
 
 /* ---------- Product cards (shop listing) ---------- */
 .item-content {
@@ -280,6 +287,7 @@ footer a { color: var(--slate-300) !important; }
 /* ---------- Phones ---------- */
 @media (max-width: 767px) {
   h2, .item-title { font-size: 34px; }
+  #item_photos > h2.page-header::before { font-size: 34px; }
   .btn { white-space: normal; }
   #step1next, #place_order, .item-button-book .btn { width: 100%; }
 }
