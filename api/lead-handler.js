@@ -687,6 +687,20 @@ module.exports = async (req, res) => {
         ? `<tr><td style="color:rgba(255,255,255,0.55);">RESUME</td><td style="color:#E63027;font-weight:bold;">Uploaded to HubSpot (${safeFiles.map(f => f.filename).join(', ')})</td></tr>`
         : ''
     };
+    // reCAPTCHA scored this visitor as a likely bot. Do not create a contact or
+    // send any emails, but tell the team in Slack so a real lead is never lost
+    // silently. If these turn out to be real people, lower RECAPTCHA_MIN_SCORE.
+    if (bodyAll.captcha_flagged) {
+      let alerted = false;
+      try {
+        alerted = await slackAlert(
+          { ...vars, message: ('reCAPTCHA flagged this as a possible bot. Not added to HubSpot, no emails sent.\n' + vars.message).trim() },
+          { ...cfg, source: cfg.source + ' (possible bot)' }, null, null);
+      } catch (e) { console.log('[lead-handler] flagged alert failed', String(e)); }
+      res.status(200).json({ ok: true, flagged: true, alerted });
+      return;
+    }
+
     const ownerEmail = process.env.OWNER_EMAIL || 'parkerhughes@flycraftchs.com';
     const out = { sent: [], errors: [], skipped: [] };
 

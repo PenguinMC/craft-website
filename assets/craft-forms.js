@@ -16,8 +16,11 @@
     // Spam trap: hidden field bots auto-fill + timestamp for a minimum
     // human fill time. Both checked here and again server-side.
     var hp = document.createElement('input');
-    hp.type = 'text'; hp.name = 'company_website'; hp.tabIndex = -1;
+    // Named so phone/browser autofill and password managers leave it alone
+    // (the old name "company_website" could be autofilled for real people).
+    hp.type = 'text'; hp.name = 'craft_ref_x'; hp.tabIndex = -1;
     hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
+    hp.setAttribute('data-lpignore', 'true'); hp.setAttribute('data-1p-ignore', 'true');
     hp.style.cssText = 'position:absolute;left:-9999px;top:-9999px;height:0;width:0;opacity:0;pointer-events:none;';
     form.appendChild(hp);
     form.dataset.renderedAt = String(Date.now());
@@ -34,7 +37,7 @@
 
     // Spam checks: honeypot filled or submitted in under 4 seconds.
     // Show the normal success message so bots think it worked, send nothing.
-    var hpField = form.querySelector('input[name="company_website"]');
+    var hpField = form.querySelector('input[name="craft_ref_x"]');
     var elapsed = Date.now() - Number(form.dataset.renderedAt || 0);
     if ((hpField && hpField.value) || (elapsed > 0 && elapsed < 4000)) {
       log('spam trap tripped, dropping submission');
@@ -94,7 +97,7 @@
     fd.forEach(function (v, k) {
       // Skip File values — these are read via FileReader below
       if (v && typeof v === 'object' && 'name' in v && 'size' in v && 'type' in v) return;
-      if (k === 'company_website') return; // honeypot, never forwarded
+      if (k === 'craft_ref_x' || k === 'company_website') return; // honeypot, never forwarded
       var val = String(v).trim();
       if (val) fields.push({ name: k, value: val });
     });
@@ -168,9 +171,18 @@
     captcha.then(function (human) {
       if (didFinish) return;
       if (!human) {
-        log('captcha flagged this submission, dropping');
+        log('captcha flagged this submission, sending flagged alert only');
         clearTimeout(killer);
         didFinish = true;
+        try {
+          var flagged = { formId: formId, captcha_flagged: true };
+          fields.forEach(function (f) { flagged[f.name] = f.value; });
+          fetch('/api/lead-handler', {
+            method: 'POST', mode: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(flagged)
+          }).catch(function () {});
+        } catch (e) { /* best effort */ }
         form.style.display = 'none';
         wrap.insertAdjacentHTML('beforeend', '<div class="craft-form-success"><div class="craft-form-success-h">Message Sent</div><div class="craft-form-success-p">' + successMsg + '</div></div>');
         return;
