@@ -605,19 +605,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 
 /* ACCELERATED PROGRAMS */
 .acc { background: var(--approach); }
-/* Light sections (Programs, Location) break up the dark page */
-#programs.section, #location.section { background: #F3F4F6; color: var(--ink); }
-#programs.section .acc-head h2, #location.section h2 { color: var(--ink); }
-#programs.section .acc-head p, #location.section .location-grid > div > p { color: #353A45; }
-#programs.section .btn-ghost { color: var(--ink); border-color: rgba(10,13,18,0.45); }
-#programs.section .btn-ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-#programs.section .acc-card.feat { background: linear-gradient(180deg, #2A1416 0%, #14181F 60%, #0E1218 100%) !important; }
-#programs.section .acc-card { background-color: #12161D; box-shadow: 0 24px 50px -24px rgba(10,13,18,0.55); color: #fff; }
-#location.section .location-meta { border-top-color: rgba(10,13,18,0.15); }
-#location.section .location-meta-num { color: var(--ink); }
-#location.section .location-meta-lbl { color: #6E7480; }
-#location.section .location-address { color: #fff; }
-#programs.section::after, #location.section::after { opacity: 0.5; }
 .acc-swipe-hint { display: none; }
 @media (max-width: 720px) {
   #programs .acc-grid {
@@ -632,7 +619,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   .acc-swipe-hint {
     display: block; text-align: center; margin-top: 4px;
     font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
-    letter-spacing: 0.16em; text-transform: uppercase; color: #6E7480;
+    letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.55);
   }
 }
 .acc-head { text-align: center; margin-bottom: 64px; }
